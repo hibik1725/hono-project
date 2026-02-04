@@ -11,14 +11,14 @@ interface TodoListProps {
 export function TodoList({ todos, onToggle, onDelete, onDetail }: TodoListProps) {
   if (todos.length === 0) {
     return (
-      <div className="empty-state">
+      <div className="text-center py-10 text-gray-400">
         <p>Todoがありません。新しいTodoを追加してください。</p>
       </div>
     )
   }
 
   return (
-    <ul className="todo-list">
+    <ul className="list-none">
       {todos.map((todo) => (
         <TodoItem
           key={todo.id}

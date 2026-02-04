@@ -40,11 +40,13 @@ src/
 │   ├── main.tsx            # エントリポイント
 │   └── index.css           # スタイル
 │
-├── server/                 # Hono API
+├── server/                 # Hono API（コロケーション）
 │   ├── routes/             # APIルート
-│   │   └── todos.ts
+│   │   ├── todos.ts
+│   │   └── todos.test.ts
 │   ├── services/           # ビジネスロジック
-│   │   └── todoService.ts
+│   │   ├── todoService.ts
+│   │   └── todoService.test.ts
 │   └── index.ts            # サーバーエントリ
 │
 └── shared/                 # 共有コード
@@ -56,15 +58,68 @@ db/
 └── migrations/
 ```
 
-## コロケーションルール
+## コーディング規約
 
-- テストファイルはソースファイルの隣に配置（`*.test.tsx`）
-- `__tests__/` ディレクトリは**禁止**
+### 型定義
+
+- 型定義には `interface` を使用する（`type` は使用しない）
+
+```typescript
+// Good
+interface TodoItemProps {
+  todo: Todo
+  onToggle: (id: number) => void
+}
+
+// Bad
+type TodoItemProps = {
+  todo: Todo
+  onToggle: (id: number) => void
+}
+```
+
+### ページコンポーネントのProps
+
+ページコンポーネントが受け取るpropsは以下の命名に統一する：
+
+| props名 | 型 | 説明 |
+|---------|-----|------|
+| `navigate` | `(path: string) => void` | ページ遷移関数 |
+| `id` | `number` | リソースID（詳細ページ等） |
+
+```typescript
+interface HomePageProps {
+  navigate: (path: string) => void
+}
+
+interface TodoDetailPageProps {
+  id: number
+  navigate: (path: string) => void
+}
+```
+
+### コロケーションルール
+
+- テストファイルはソースファイルの隣に配置（`*.test.ts` / `*.test.tsx`）
+- `__tests__/` ディレクトリは**禁止**（client / server 両方）
 - アンダースコアプレフィックス（`_`）でプライベートディレクトリを示す
   - `_components/` - 共有コンポーネント
   - `_hooks/` - カスタムフック
   - `_constants/` - 定数（必要に応じて追加）
   - `_utils/` - ユーティリティ（必要に応じて追加）
+
+#### サーバー側のコロケーション
+
+```
+src/server/
+├── routes/
+│   ├── todos.ts          # ルート実装
+│   └── todos.test.ts     # ルートのテスト
+├── services/
+│   ├── todoService.ts      # サービス実装
+│   └── todoService.test.ts # サービスのテスト
+└── index.ts
+```
 
 ## コマンド
 

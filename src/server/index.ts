@@ -19,4 +19,9 @@ app.use('/*', serveStatic({ root: './dist/client' }))
 // SPA フォールバック
 app.get('*', serveStatic({ path: './dist/client/index.html' }))
 
-export default app
+const port = process.env.PORT || 3000
+
+export default {
+  port,
+  fetch: app.fetch,
+}

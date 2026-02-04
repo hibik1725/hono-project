@@ -33,12 +33,12 @@ describe('TodoItem', () => {
 
     it('未完了の場合、タイトルに取り消し線がない', () => {
       render(<TodoItem todo={createMockTodo({ completed: false })} {...mockHandlers} />)
-      expect(screen.getByText('テストTodo')).not.toHaveClass('completed')
+      expect(screen.getByText('テストTodo')).not.toHaveClass('line-through')
     })
 
     it('完了の場合、タイトルに取り消し線がある', () => {
       render(<TodoItem todo={createMockTodo({ completed: true })} {...mockHandlers} />)
-      expect(screen.getByText('テストTodo')).toHaveClass('completed')
+      expect(screen.getByText('テストTodo')).toHaveClass('line-through')
     })
 
     it('未完了の場合、チェックボックスにチェックマークがない', () => {

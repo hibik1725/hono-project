@@ -77,8 +77,8 @@ describe('TodoList', () => {
         createMockTodo({ id: 2, title: '完了Todo', completed: true }),
       ]
       render(<TodoList todos={todos} {...mockHandlers} />)
-      expect(screen.getByText('未完了Todo')).not.toHaveClass('completed')
-      expect(screen.getByText('完了Todo')).toHaveClass('completed')
+      expect(screen.getByText('未完了Todo')).not.toHaveClass('line-through')
+      expect(screen.getByText('完了Todo')).toHaveClass('line-through')
     })
   })
 
