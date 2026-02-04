@@ -1,0 +1,134 @@
+# Todo App - Claude Code ガイド
+
+Hono + React で構築されたモノリシック Todo アプリケーション。
+
+## 技術スタック
+
+| カテゴリ | 技術 |
+|---------|------|
+| バックエンド | Hono |
+| フロントエンド | React 19 (SPA) |
+| データベース | SQLite + Drizzle ORM |
+| ビルド | Vite |
+| テスト | Vitest + Testing Library |
+| ランタイム | Bun |
+
+## ディレクトリ構成（コロケーションパターン）
+
+```
+src/
+├── client/                 # React SPA
+│   ├── _components/        # UIコンポーネント（コロケーション）
+│   │   ├── TodoItem.tsx
+│   │   ├── TodoItem.test.tsx
+│   │   ├── TodoList.tsx
+│   │   ├── TodoList.test.tsx
+│   │   ├── TodoForm.tsx
+│   │   └── TodoForm.test.tsx
+│   ├── _hooks/             # カスタムフック
+│   │   ├── useTodos.ts
+│   │   └── useTodos.test.ts
+│   ├── pages/              # ページコンポーネント
+│   │   ├── HomePage.tsx
+│   │   ├── HomePage.test.tsx
+│   │   ├── TodosPage.tsx
+│   │   ├── TodoDetailPage.tsx
+│   │   ├── NotFoundPage.tsx
+│   │   └── NotFoundPage.test.tsx
+│   ├── App.tsx             # ルーティング
+│   ├── App.test.tsx
+│   ├── main.tsx            # エントリポイント
+│   └── index.css           # スタイル
+│
+├── server/                 # Hono API
+│   ├── routes/             # APIルート
+│   │   └── todos.ts
+│   ├── services/           # ビジネスロジック
+│   │   └── todoService.ts
+│   └── index.ts            # サーバーエントリ
+│
+└── shared/                 # 共有コード
+    └── types.ts            # 型定義
+
+db/
+├── schema.ts               # Drizzleスキーマ
+├── index.ts                # DB接続
+└── migrations/
+```
+
+## コロケーションルール
+
+- テストファイルはソースファイルの隣に配置（`*.test.tsx`）
+- `__tests__/` ディレクトリは**禁止**
+- アンダースコアプレフィックス（`_`）でプライベートディレクトリを示す
+  - `_components/` - 共有コンポーネント
+  - `_hooks/` - カスタムフック
+  - `_constants/` - 定数（必要に応じて追加）
+  - `_utils/` - ユーティリティ（必要に応じて追加）
+
+## コマンド
+
+```bash
+bun run dev          # 開発（クライアント:5173 + サーバー:3000）
+bun run dev:client   # Viteのみ起動
+bun run dev:server   # Honoサーバーのみ起動
+bun run build        # 本番ビルド
+bun run start        # 本番サーバー起動
+bun test             # テスト実行
+bun run db:generate  # マイグレーション生成
+bun run db:migrate   # マイグレーション適用
+```
+
+## API エンドポイント
+
+| Method | Path | 説明 |
+|--------|------|------|
+| GET | `/api/todos` | Todo一覧取得 |
+| POST | `/api/todos` | Todo作成 |
+| GET | `/api/todos/:id` | Todo詳細取得 |
+| PUT | `/api/todos/:id` | Todo更新 |
+| DELETE | `/api/todos/:id` | Todo削除 |
+
+## 開発フロー
+
+### 新機能追加
+
+1. **型定義**: `src/shared/types.ts` に追加
+2. **API**: `src/server/routes/` と `src/server/services/` に実装
+3. **フック**: `src/client/_hooks/` にカスタムフック追加
+4. **コンポーネント**: `src/client/_components/` に追加（テストも横に配置）
+5. **ページ**: `src/client/pages/` にページ追加（テストも横に配置）
+6. **ルーティング**: `src/client/App.tsx` に追加
+
+### DB変更
+
+```bash
+# 1. db/schema.ts を編集
+# 2. マイグレーション生成
+bun run db:generate
+# 3. 適用
+bun run db:migrate
+```
+
+## アーキテクチャ
+
+```
+[React SPA] <---> [Hono API] <---> [SQLite]
+   :5173            :3000
+     |                |
+   Vite            Bun
+  (開発時proxy)
+```
+
+- **開発時**: Vite(5173) → proxy → Hono(3000)
+- **本番時**: Hono が静的ファイルも配信
+
+## Claude Code Skills
+
+| スキル | 説明 |
+|--------|------|
+| `/dev` | 開発サーバー起動 |
+| `/test` | テスト実行 |
+| `/db-migrate` | DBマイグレーション |
+| `/add-todo-feature` | 機能追加 |
+| `/fix-bug` | バグ修正 |
