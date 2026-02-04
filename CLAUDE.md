@@ -18,25 +18,27 @@ Hono + React で構築されたモノリシック Todo アプリケーション�
 ```
 src/
 ├── client/                 # React SPA
-│   ├── _components/        # UIコンポーネント（コロケーション）
-│   │   ├── TodoItem.tsx
-│   │   ├── TodoItem.test.tsx
-│   │   ├── TodoList.tsx
-│   │   ├── TodoList.test.tsx
-│   │   ├── TodoForm.tsx
-│   │   └── TodoForm.test.tsx
-│   ├── _hooks/             # カスタムフック
-│   │   ├── useTodos.ts
-│   │   └── useTodos.test.ts
-│   ├── pages/              # ページコンポーネント
-│   │   ├── HomePage.tsx
-│   │   ├── HomePage.test.tsx
-│   │   ├── TodosPage.tsx
-│   │   ├── TodoDetailPage.tsx
-│   │   ├── NotFoundPage.tsx
-│   │   └── NotFoundPage.test.tsx
+│   ├── pages/              # ページ（ファイルベースルーティング風）
+│   │   ├── index.tsx       # ホームページ
+│   │   ├── index.test.tsx
+│   │   ├── 404.tsx         # 404ページ
+│   │   ├── 404.test.tsx
+│   │   └── todos/          # Todoページ群
+│   │       ├── index.tsx   # Todo一覧ページ
+│   │       ├── [id].tsx    # Todo詳細ページ
+│   │       ├── _components/  # Todoページ用コンポーネント
+│   │       │   ├── TodoItem.tsx
+│   │       │   ├── TodoItem.test.tsx
+│   │       │   ├── TodoList.tsx
+│   │       │   ├── TodoList.test.tsx
+│   │       │   ├── TodoForm.tsx
+│   │       │   └── TodoForm.test.tsx
+│   │       └── _hooks/     # Todoページ用フック
+│   │           ├── useTodos.ts
+│   │           └── useTodos.test.ts
 │   ├── App.tsx             # ルーティング
 │   ├── App.test.tsx
+│   ├── router.tsx          # ルーター定義
 │   ├── main.tsx            # エントリポイント
 │   └── index.css           # スタイル
 │
@@ -129,7 +131,7 @@ bun run dev:client   # Viteのみ起動
 bun run dev:server   # Honoサーバーのみ起動
 bun run build        # 本番ビルド
 bun run start        # 本番サーバー起動
-bun test             # テスト実行
+bun run test         # テスト実行
 bun run db:generate  # マイグレーション生成
 bun run db:migrate   # マイグレーション適用
 ```
@@ -149,11 +151,11 @@ bun run db:migrate   # マイグレーション適用
 ### 新機能追加
 
 1. **型定義**: `src/shared/types.ts` に追加
-2. **API**: `src/server/routes/` と `src/server/services/` に実装
-3. **フック**: `src/client/_hooks/` にカスタムフック追加
-4. **コンポーネント**: `src/client/_components/` に追加（テストも横に配置）
+2. **API**: `src/server/routes/` と `src/server/services/` に実装（テストも横に配置）
+3. **フック**: 該当ページの `_hooks/` にカスタムフック追加（テストも横に配置）
+4. **コンポーネント**: 該当ページの `_components/` に追加（テストも横に配置）
 5. **ページ**: `src/client/pages/` にページ追加（テストも横に配置）
-6. **ルーティング**: `src/client/App.tsx` に追加
+6. **ルーティング**: `src/client/router.tsx` に追加
 
 ### DB変更
 

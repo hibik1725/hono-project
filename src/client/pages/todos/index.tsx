@@ -1,7 +1,7 @@
-import type { PageProps } from '../../_router'
-import { useTodos } from '../../_hooks/useTodos'
-import { TodoList } from '../../_components/TodoList'
-import { TodoForm } from '../../_components/TodoForm'
+import type { PageProps } from '../../router'
+import { useTodos } from './_hooks/useTodos'
+import { TodoList } from './_components/TodoList'
+import { TodoForm } from './_components/TodoForm'
 
 export default function TodosPage({ navigate }: PageProps) {
   const { todos, stats, loading, create, toggle, remove } = useTodos()

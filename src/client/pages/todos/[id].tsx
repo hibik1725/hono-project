@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import type { PageProps } from '../../_router'
+import type { PageProps } from '../../router'
 import type { Todo } from '@/src/shared/types'
 
 export default function TodoDetailPage({ navigate, params }: PageProps) {

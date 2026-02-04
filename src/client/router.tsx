@@ -13,7 +13,7 @@ interface Route {
 
 // Viteのglob importでページを読み込む
 const pageModules = import.meta.glob<{ default: ComponentType<PageProps> }>(
-  '../pages/**/[!_]*.tsx',
+  './pages/**/[!_]*.tsx',
   { eager: true }
 )
 
@@ -25,7 +25,7 @@ function filePathToRoute(filePath: string): { pattern: RegExp; paramNames: strin
   // ../pages/404.tsx -> 特別扱い
 
   let routePath = filePath
-    .replace('../pages', '')
+    .replace('./pages', '')
     .replace(/\.tsx$/, '')
     .replace(/\/index$/, '')
     || '/'

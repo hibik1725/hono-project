@@ -1,4 +1,4 @@
-import type { PageProps } from '../_router'
+import type { PageProps } from '../router'
 
 export default function HomePage({ navigate }: PageProps) {
   return (

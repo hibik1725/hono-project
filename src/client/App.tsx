@@ -1,4 +1,4 @@
-import { Router } from './_router'
+import { Router } from './router'
 
 export default function App() {
   return <Router />
